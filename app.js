@@ -189,7 +189,7 @@ const VISTE = {
       el("p", "Qui puoi provare tutto, tanto non rompi niente."),
       el("p", "Per andare avanti, tocca una volta il pulsante blu."),
       tasto("Cominciamo", () => vai("telefono"), "qui")], img),
-      el("p", "Un regalo per la mia famiglia, da Antonio.", "tenue"));
+      el("p", "Un corso gratuito di SkillllLab.", "tenue"));
     rigaInstalla(metti);
   },
   telefono(metti) {
