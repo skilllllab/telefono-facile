@@ -152,7 +152,7 @@ function indietro() {
 }
 
 function disegna() {
-  if ("speechSynthesis" in window) speechSynthesis.cancel();
+  Parla.zitta();
   giorno();
   document.documentElement.classList.toggle("grande", stato.grande);
   const m = document.getElementById("schermo");

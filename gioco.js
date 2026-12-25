@@ -134,13 +134,11 @@ function giorno() {
   salva();
 }
 function leggiAVoce() {
-  if (!("speechSynthesis" in window)) return fumetto("Questo telefono non sa leggere a voce.");
-  if (speechSynthesis.speaking) return speechSynthesis.cancel();
+  if (!Parla.c) return fumetto("Questo telefono non sa leggere a voce.");
+  if (speechSynthesis.speaking) return Parla.zitta();
   const testo = [...document.querySelectorAll("#schermo h1, #schermo p, #schermo .tasto")]
     .map(e => e.textContent.replace(/[\p{Extended_Pictographic}«»]/gu, "")).join(". ");
-  const v = new SpeechSynthesisUtterance(testo);
-  v.lang = "it-IT"; v.rate = .9;
-  speechSynthesis.speak(v);
+  Parla.di(testo, { vel: .9 }).then(x => { if (x === false) fumetto("Su questo telefono non trovo una voce italiana."); });
 }
 
 function cruscotto(metti) {
